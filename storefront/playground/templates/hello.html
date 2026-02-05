@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} | Modern Essentials</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --accent: #1a1a1a;
+            --bg-soft: #f8f8f6;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--accent);
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #e2e2dc 0%, #f1f1ee 100%);
+        }
+
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-card:hover .cart-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cart-sidebar {
+            transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .reveal {
+            animation: revealUp 1s ease forwards;
+        }
+
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="#" class="text-2xl font-extrabold tracking-tighter uppercase">{{ name }}</a>
+                <div class="hidden md:flex gap-6 text-sm font-medium tracking-wide">
+                    <a href="#" class="hover:opacity-50 transition">Objects</a>
+                    <a href="#" class="hover:opacity-50 transition">Apparel</a>
+                    <a href="#" class="hover:opacity-50 transition">Spaces</a>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-5">
+                <button class="hover:scale-110 transition"><i data-lucide="search" class="w-5 h-5"></i></button>
+                <button onclick="toggleCart()" class="relative group hover:scale-110 transition">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center group-hover:bg-gray-800">0</span>
+                </button>
+                <button class="md:hidden"><i data-lucide="menu" class="w-6 h-6"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto mt-6 rounded-[2rem] overflow-hidden h-[75vh] relative flex items-center hero-gradient">
+            <div class="absolute inset-0 opacity-40">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2070" alt="Hero" class="w-full h-full object-cover mix-blend-multiply">
+            </div>
+            <div class="relative z-10 px-8 md:px-20 max-w-2xl reveal">
+                <span class="inline-block px-3 py-1 bg-white/50 backdrop-blur rounded-full text-xs font-semibold uppercase tracking-widest mb-6">Collection 2026</span>
+                <h1 class="text-5xl md:text-7xl font-light leading-tight mb-8">Elegance in <br><span class="font-extrabold">Simplicity</span></h1>
+                <p class="text-lg text-gray-600 mb-10 leading-relaxed">Discover a curated selection of contemporary objects designed to elevate your daily ritual.</p>
+                <div class="flex gap-4">
+                    <a href="#shop" class="bg-black text-white px-8 py-4 rounded-full text-sm font-bold hover:bg-gray-800 transition-all hover:px-10">Shop Now</a>
+                    <a href="#" class="bg-white/80 backdrop-blur text-black px-8 py-4 rounded-full text-sm font-bold border border-black/5 hover:bg-white transition-all">Lookbook</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="shop" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+            <div>
+                <h2 class="text-3xl font-extrabold tracking-tight mb-2 uppercase italic">Editor's Choice</h2>
+                <div class="h-1 w-20 bg-black"></div>
+            </div>
+            <div class="flex gap-4 text-sm font-bold uppercase tracking-widest">
+                <button class="border-b-2 border-black">New Arrival</button>
+                <button class="text-gray-400 hover:text-black transition">Bestsellers</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="product-list">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="relative aspect-[4/5] bg-white rounded-3xl overflow-hidden mb-6 group">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=1000" alt="Watch" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <button onclick="addToCart('Essence Chronograph', 249)" class="cart-btn absolute bottom-6 left-6 right-6 bg-black text-white py-4 rounded-2xl opacity-0 transform translate-y-4 transition-all duration-300 font-bold hover:bg-gray-800 uppercase text-xs tracking-widest">Add to bag</button>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">Essence Chronograph</h3>
+                        <p class="text-sm text-gray-400">Timeless Series</p>
+                    </div>
+                    <span class="font-bold text-xl">$249</span>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="relative aspect-[4/5] bg-white rounded-3xl overflow-hidden mb-6 group">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=1000" alt="Headphones" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <button onclick="addToCart('Sonic Over-Ear', 185)" class="cart-btn absolute bottom-6 left-6 right-6 bg-black text-white py-4 rounded-2xl opacity-0 transform translate-y-4 transition-all duration-300 font-bold hover:bg-gray-800 uppercase text-xs tracking-widest">Add to bag</button>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">Sonic Over-Ear</h3>
+                        <p class="text-sm text-gray-400">Audio Experience</p>
+                    </div>
+                    <span class="font-bold text-xl">$185</span>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="relative aspect-[4/5] bg-white rounded-3xl overflow-hidden mb-6 group">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=1000" alt="Shoes" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <button onclick="addToCart('Vertex Trainers', 120)" class="cart-btn absolute bottom-6 left-6 right-6 bg-black text-white py-4 rounded-2xl opacity-0 transform translate-y-4 transition-all duration-300 font-bold hover:bg-gray-800 uppercase text-xs tracking-widest">Add to bag</button>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">Vertex Trainers</h3>
+                        <p class="text-sm text-gray-400">Active Collection</p>
+                    </div>
+                    <span class="font-bold text-xl">$120</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="cart-sidebar" class="cart-sidebar fixed right-0 top-0 h-full w-full max-w-md bg-white z-[70] translate-x-full shadow-2xl flex flex-col">
+        <div class="p-8 flex justify-between items-center border-b">
+            <h2 class="text-xl font-extrabold uppercase tracking-tight">Your Bag</h2>
+            <button onclick="toggleCart()" class="hover:rotate-90 transition-transform"><i data-lucide="x"></i></button>
+        </div>
+        
+        <div id="cart-items" class="flex-grow overflow-y-auto p-8 flex flex-col gap-6">
+            <!-- Items injected by JS -->
+            <div class="text-center text-gray-400 py-10 italic">Your bag is currently empty.</div>
+        </div>
+
+        <div class="p-8 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-gray-500 font-medium">Subtotal</span>
+                <span id="cart-total" class="text-2xl font-bold">$0.00</span>
+            </div>
+            <button class="w-full bg-black text-white py-5 rounded-2xl font-bold hover:bg-gray-800 transition-all uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+                Checkout <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-20 px-6 mt-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-3xl font-extrabold uppercase mb-6 tracking-tighter">{{ name }}</h2>
+                <p class="text-gray-400 max-w-sm leading-relaxed mb-8">Redefining modern living through meticulously crafted essentials. Quality over quantity, always.</p>
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-white hover:text-black transition cursor-pointer"><i data-lucide="instagram" class="w-4 h-4"></i></div>
+                    <div class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-white hover:text-black transition cursor-pointer"><i data-lucide="twitter" class="w-4 h-4"></i></div>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Company</h4>
+                <ul class="text-gray-400 space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Our Story</a></li>
+                    <li><a href="#" class="hover:text-white transition">Sustainability</a></li>
+                    <li><a href="#" class="hover:text-white transition">Retailers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Support</h4>
+                <ul class="text-gray-400 space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Shipping</a></li>
+                    <li><a href="#" class="hover:text-white transition">Returns</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-gray-900 mt-20 pt-8 text-gray-600 text-[10px] uppercase tracking-widest flex justify-between">
+            <p>&copy; 2026 {{ name }} Collective. All rights reserved.</p>
+            <p>Terms / Privacy</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Cart State
+        let cart = [];
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalDisplay = document.getElementById('cart-total');
+        const cartCountDisplay = document.getElementById('cart-count');
+
+        function toggleCart() {
+            const isOpen = !cartSidebar.classList.contains('translate-x-full');
+            if (isOpen) {
+                cartSidebar.classList.add('translate-x-full');
+                cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                cartSidebar.classList.remove('translate-x-full');
+                cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCartUI();
+            
+            // Visual Feedback
+            if(cartSidebar.classList.contains('translate-x-full')) {
+                toggleCart();
+            }
+        }
+
+        function removeItem(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Update Count
+            const totalCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+            cartCountDisplay.textContent = totalCount;
+
+            // Update Items
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="text-center text-gray-400 py-10 italic">Your bag is currently empty.</div>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex justify-between items-center group animate-revealUp">
+                        <div class="flex gap-4 items-center">
+                            <div class="w-16 h-16 bg-gray-100 rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">${item.name}</h4>
+                                <p class="text-xs text-gray-400">Qty: ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-sm">$${item.price * item.quantity}</p>
+                            <button onclick="removeItem('${item.name}')" class="text-[10px] uppercase font-bold text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Update Total
+            const total = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            cartTotalDisplay.textContent = `$${total.toFixed(2)}`;
+            
+            // Refresh icons in the injected HTML
+            lucide.createIcons();
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('py-2');
+                nav.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
